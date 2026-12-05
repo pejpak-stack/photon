@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A step-by-step makeup face map, product collection and glossary.">
+<title>Face Notes · Makeup routine & collection</title>
+<style>
+:root {
+ color-scheme: light dark;
+ --background:#edf4f2; --paper:#fcfefd; --foreground:#153338; --muted:#f4ede4; --muted-foreground:#776858;
+ --quiet:#486267; --line:#c9dad7; --accent:#e0f0ea; --accent-foreground:#163f39; --green:#19655b;
+ --viz-series-1:#47a796; --viz-series-2:#ad6ebe; --viz-series-3:#a36343; --viz-series-4:#ce5278; --viz-series-5:#c48a1e; --viz-series-6:#7a94bd;
+}
+html.dark {
+ --background:#121f24; --paper:#1b2c30; --foreground:#edf5f1; --muted:#594c43; --muted-foreground:#c7aa97;
+ --quiet:#b0c9c6; --line:#3c5759; --accent:#284740; --accent-foreground:#e4f8ee; --green:#a4e2cc;
+ --viz-series-3:#dd956c; --viz-series-5:#f0c068; --viz-series-6:#9ab6e1;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem;scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--foreground);font:1rem/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.045em;line-height:1.06}h1{font-size:clamp(2.6rem,7vw,4.7rem);font-family:Georgia,serif;font-weight:500}h2{font-size:clamp(1.55rem,4vw,2.15rem)}
+a{color:var(--green);text-underline-offset:4px}button,input,select{font:inherit}
+button{cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar,main,footer{max-width:1080px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.topbar{min-height:65px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:10px}
+.brand{font-weight:760;letter-spacing:.16em;text-transform:uppercase;font-size:.83rem}
+nav{display:flex;flex-wrap:wrap;gap:15px;font-size:.88rem}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:clamp(32px,6vw,66px) 0 29px;display:grid;gap:13px}
+.hero p{color:var(--quiet);max-width:46ch}
+.section{margin-bottom:37px}.section h2{margin-bottom:15px}
+.btn,#theme{background:var(--paper);color:var(--foreground);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:650;min-height:44px}
+.btn-primary{background:var(--accent);color:var(--accent-foreground);border-color:var(--green)}
+.btn-block{width:100%}
+.viz-row{display:flex;gap:8px;flex-wrap:wrap}
+.text-small{font-size:.88rem;line-height:1.35}.text-muted{color:var(--quiet)}
+#pej-face-routine .face-layout{gap:1rem}
+#pej-face-routine .preview{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 18px;position:sticky;top:12px}
+#pej-face-routine .face-map{max-width:290px}
+#pej-face-routine .layer-name{font-size:1.24rem;font-weight:710}
+#pej-face-routine [data-product]{margin-top:4px;color:var(--green);font-weight:650}
+#pej-face-routine .placement{margin:9px 0 17px;color:var(--quiet)}
+#pej-face-routine .step-list .btn{padding:10px 12px}
+#pej-face-routine .step-list .btn[aria-pressed=true]{border-color:var(--green);box-shadow:inset 4px 0 0 var(--step-tint,var(--viz-series-1))}
+.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.filters label{display:grid;gap:4px;color:var(--quiet);font-size:.88rem}
+.filters label:first-child{flex:1;min-width:min(240px,100%)}
+input,select{width:100%;background:var(--paper);color:var(--foreground);padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-height:44px}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.product{background:var(--paper);padding:14px;border-radius:12px;border:1px solid var(--line)}
+.product[hidden]{display:none}.product small{color:var(--green);font-weight:700}.product h3{font-size:1rem;margin:3px 0 5px}.product p,.notes{color:var(--quiet);font-size:.93rem}
+.glossary{columns:2;column-gap:20px}.glossary div{break-inside:avoid;border-top:1px solid var(--line);padding:8px 0}.glossary dt{font-weight:700}.glossary dd{margin:0;color:var(--quiet)}
+details{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px}
+summary{cursor:pointer;font-weight:650}details p{margin:8px 0 0}
+footer{padding-block:0 26px;color:var(--quiet)}
+@media(max-width:540px){#pej-face-routine .preview{position:static}#pej-face-routine .face-map{max-width:210px}.glossary{columns:1}nav{order:3;width:100%}}
+@media print{header,.filters,.viz-row{display:none}body{background:white;color:black}#pej-face-routine .preview{position:static}.product{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="topbar">
+  <span class="brand">Face Notes</span>
+  <nav aria-label="Sections"><a href="#routine">Routine</a><a href="#collection">Collection</a><a href="#glossary">Glossary</a></nav>
+  <button type="button" id="theme" aria-pressed="false">Dark mode</button>
+</div></header>
+<main>
+  <div class="hero"><h1>Makeup, step by step</h1><p>Tap a layer to see where it goes. This routine keeps most of the face matte, with a warm sheen along the cheekbones.</p></div>
+  <section class="section" id="routine" aria-labelledby="routine-title"><h2 id="routine-title">Application map</h2>
+<section id="pej-face-routine">
+  <style>
+    #pej-face-routine { color:var(--foreground); }
+    #pej-face-routine .face-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.14fr); gap:1rem; align-items:start; }
+    #pej-face-routine .preview { text-align:center; }
+    #pej-face-routine .face-map { display:block; width:100%; max-width:240px; margin:0 auto; }
+    #pej-face-routine .layer-name { font-weight:500; }
+    #pej-face-routine .placement { margin: .25rem 0 .75rem; }
+    #pej-face-routine .step-list { display:grid; gap:.32rem; margin:0; padding:0; list-style:none; }
+    #pej-face-routine .step-list .btn { text-align:left; white-space:normal; }
+    #pej-face-routine .step-list .btn > span { display:block; }
+    #pej-face-routine .step-list .btn[aria-pressed="true"] { background:var(--accent); color:var(--accent-foreground); }
+    #pej-face-routine .step-list .btn[aria-pressed="true"] .text-muted { color:inherit; }
+    @media(max-width:540px) { #pej-face-routine .face-layout { grid-template-columns:1fr; } }
+  </style>
+  
+  <div class="face-layout">
+    <div class="preview">
+      <svg class="face-map" viewBox="0 0 240 230" role="img" aria-labelledby="pej-face-title pej-face-desc">
+        <title id="pej-face-title">Makeup placement on a front-facing face</title>
+        <desc id="pej-face-desc">Apply skincare and sunscreen to exposed skin.</desc>
+        <defs>
+          <path id="pej-face-shape" d="M120 15C78 15 49 40 48 81c-1 39 7 70 21 91 14 22 35 37 51 37s37-15 51-37c14-21 22-52 21-91-1-41-30-66-72-66Z"/>
+          <pattern id="pej-face-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.7" fill="var(--viz-series-1)"/></pattern>
+        </defs>
+        <use href="#pej-face-shape" fill="var(--muted)" stroke="var(--muted-foreground)" stroke-width="1.5"/>
+        <g data-zone="full"><use href="#pej-face-shape" fill="var(--viz-series-1)" opacity=".22"/></g>
+        <g data-zone="spot" style="display:none" fill="var(--viz-series-2)">
+          <path d="M69 113q16 7 32 2-13 11-32-2Zm102 0q-16 7-32 2 13 11 32-2Z" opacity=".62"/><circle cx="149" cy="153" r="4"/>
+        </g>
+        <g data-zone="contour" style="display:none" fill="none" stroke="var(--viz-series-3)" stroke-linecap="round" stroke-width="8" opacity=".73">
+          <path d="M57 133q12 12 32 17m94-17q-12 12-32 17"/>
+        </g>
+        <g data-zone="blush" style="display:none" fill="var(--viz-series-4)" opacity=".64">
+          <ellipse cx="78" cy="129" rx="21" ry="9" transform="rotate(22 78 129)"/><ellipse cx="162" cy="129" rx="21" ry="9" transform="rotate(-22 162 129)"/>
+        </g>
+        <g data-zone="glow" style="display:none" fill="none" stroke="var(--viz-series-5)" stroke-linecap="round" stroke-width="7">
+          <path d="M59 113q10 1 23 8m99-8q-10 1-23 8"/>
+        </g>
+        <g data-zone="powder" style="display:none" fill="var(--viz-series-6)" opacity=".58">
+          <ellipse cx="120" cy="60" rx="25" ry="13"/><path d="M114 108Q110 122 110 132q10 8 20 0l-4-24q-6-5-12 0Z"/><ellipse cx="120" cy="185" rx="17" ry="7"/>
+        </g>
+        <g data-zone="mist" style="display:none"><use href="#pej-face-shape" fill="url(#pej-face-dots)" opacity=".55"/></g>
+        <g fill="none" stroke="var(--foreground)" stroke-opacity=".75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M67 87q16-10 35-2m36 0q19-8 35 2M67 100q16-12 32 0-15 9-32 0Zm74 0q16-12 32 0-15 9-32 0ZM117 104q0 13-7 26 2 5 10 4 8 1 10-4M103 160q8-3 14-5l3 2 3-2q6 2 14 5-17 10-34 0Zm6 0q11 2 22 0"/>
+          <circle cx="83" cy="98" r="3"/><circle cx="157" cy="98" r="3"/>
+        </g>
+      </svg>
+      <div aria-live="polite" aria-atomic="true">
+        <div class="layer-name" data-layer>1. Skincare and sunscreen</div>
+        <div class="text-small text-muted" data-product>Usual skincare + daytime SPF (e.g. L’Oréal Bright Reveal Tinted SPF 50)</div>
+        <p class="placement" data-placement>Apply to exposed skin. Let sunscreen settle before makeup. Your usual 15–20 minutes is fine.</p>
+      </div>
+      <div class="viz-row" style="justify-content:center;margin-bottom:.75rem" aria-label="Step navigation">
+        <button type="button" class="btn" data-previous disabled>Previous</button>
+        <button type="button" class="btn btn-primary" data-next>Next</button>
+      </div>
+    </div>
+    <ol class="step-list" aria-label="Application order">
+      <li><button type="button" class="btn btn-block" aria-pressed="true" data-mark="full" data-tip="Apply to exposed skin. Let sunscreen settle before makeup. Your usual 15–20 minutes is fine."><span>1. Skincare and sunscreen</span><span class="text-small text-muted">Usual skincare + daytime SPF (e.g. L’Oréal Bright Reveal Tinted SPF 50)</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="full" data-tip="Blend a thin layer across the face and soften it at the jaw. Lighter options: Rimmel BB Cream Light or Revlon Glimmer Tinted Moisturiser Stick. For a matte powder base, use Maybelline Super Stay 24H Hybrid Powder-Foundation. With that base, apply concealer first if needed, then use powder blush and skip the extra powder."><span>2. Base · choose one</span><span class="text-small text-muted">Revlon Age Defying 3X · 040 Medium Beige (main look)</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="spot" data-tip="Tap onto individual spots or redness. For your under-eyes, use a tiny amount in the dark line below the puff. The dot shows an example blemish."><span>3. Spot concealer · optional</span><span class="text-small text-muted">Rimmel Multi Tasker · use if your label says concealer</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="contour" data-tip="Place a short stroke just below each cheekbone, starting near the ear. Blend the edges upwards. For a shadow effect, choose a matte cool or neutral shade."><span>4. Cream contour · optional</span><span class="text-small text-muted">Your contour stick, if it gives a natural shadow · exact product unconfirmed</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="blush" data-tip="Tap a small dab onto each cheek, above the contour, and blend up and out. Choose one liquid blush, or use your powder blush at step 8."><span>5. Liquid blush · choose one</span><span class="text-small text-muted">Revlon Illuminance Gel Serum Blush · Enchanting Mauve, or L’Oréal Lumi Le Liquid Blush</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="glow" data-tip="Tap a tiny amount along the tops of your cheekbones for a warm sheen. Keep it away from under-eye puffiness. Choose Glotion for this look, or swap it for the highlighter stick or Glow Filter."><span>6. Gold-toned glow · choose one</span><span class="text-small text-muted">L’Oréal Lumi Glotion · 903 Medium Glow, Lumi Le Glass Highlighter Stick, or Revlon Illuminance Glow Filter · 002 Light</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="powder" data-tip="Dust a little across the centre of the forehead, nose and chin. Leave the cheekbone glow visible. Maybelline adds some coverage, so use a light hand over liquid foundation."><span>7. Matte powder · optional</span><span class="text-small text-muted">Maybelline Super Stay 24H Hybrid Powder-Foundation · a light dusting</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="blush" data-tip="Apply with a fluffy brush across the cheeks, above the contour. Pick one if you skipped liquid blush. Hot Cheeks gives a shimmery flush."><span>8. Powder blush · alternative to step 5</span><span class="text-small text-muted">Rimmel Maxi Blush or Revlon Powder Blush · 027 Hot Cheeks</span></button></li>
+      <li><button type="button" class="btn btn-block" aria-pressed="false" data-mark="mist" data-tip="Mist over your finished makeup. Close your eyes and mouth and follow the distance on the can."><span>9. Setting mist · last</span><span class="text-small text-muted">L’Oréal Infallible 3-Second Setting Mist · Cherry Edition</span></button></li>
+    </ol>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('pej-face-routine');
+      const buttons = [...root.querySelectorAll('button[data-mark]')];
+      const zones = [...root.querySelectorAll('[data-zone]')];
+      const layer = root.querySelector('[data-layer]');
+      const product = root.querySelector('[data-product]');
+      const placement = root.querySelector('[data-placement]');
+      const description = root.querySelector('#pej-face-desc');
+      const previous = root.querySelector('[data-previous]');
+      const next = root.querySelector('[data-next]');
+      const zoneColours = {full:'--viz-series-1', spot:'--viz-series-2', contour:'--viz-series-3',
+        blush:'--viz-series-4', glow:'--viz-series-5', powder:'--viz-series-6', mist:'--viz-series-1'};
+      let selected = 0;
+      function showStep(index) {
+        const button = buttons[index];
+        selected = index;
+        previous.disabled = index === 0;
+        next.disabled = index === buttons.length - 1;
+        for (const item of buttons) item.setAttribute('aria-pressed', String(item === button));
+        for (const zone of zones) zone.style.display = zone.dataset.zone === button.dataset.mark ? '' : 'none';
+        layer.textContent = button.firstElementChild.textContent;
+        root.style.setProperty('--step-tint', getComputedStyle(root).getPropertyValue(zoneColours[button.dataset.mark]));
+        product.textContent = button.lastElementChild.textContent;
+        placement.textContent = button.dataset.tip;
+        description.textContent = button.dataset.tip;
+      }
+      buttons.forEach((button, index) => button.addEventListener('click', () => showStep(index)));
+      previous.addEventListener('click', () => showStep(selected - 1));
+      next.addEventListener('click', () => showStep(selected + 1));
+    })();
+  </script>
+</section>
+
+   <details><summary>Everyday and powder-base variations</summary>
+    <p><strong>Everyday.</strong> Skincare and sunscreen → Rimmel BB Cream or Revlon Glimmer Stick → one blush → a little Glow Filter on the cheekbones if using a liquid blush.</p>
+    <p><strong>Powder base.</strong> Skincare and sunscreen → spot concealer if needed → Maybelline powder foundation → Revlon or Rimmel powder blush → setting mist. The powder base already provides a matte finish.</p>
+    <p><strong>All-over glow.</strong> For a more luminous finish, smooth a thin layer of Glow Filter or Glotion over settled sunscreen and beneath liquid foundation.</p>
+   </details>
+  </section>
+  <section class="section" id="collection" aria-labelledby="collection-title"><h2 id="collection-title">Product collection</h2>
+    <div class="filters"><label>Find a product<input type="search" id="search" placeholder="Try ‘Revlon’, ‘blush’ or ‘903’"></label><label>Layer<select id="filter"><option value="">All layers</option><option>Prep</option><option>Base</option><option>Conceal & contour</option><option>Blush</option><option>Glow</option><option>Set</option></select></label></div>
+    <p id="empty" role="status" hidden>No products match. Try a different search or layer.</p>
+    <div class="product-grid" id="products"></div>
+  </section>
+  <section class="section" id="glossary" aria-labelledby="glossary-title"><h2 id="glossary-title">Makeup glossary</h2>
+    <dl class="glossary">
+       <div><dt>Primer</dt><dd>An optional layer after skincare and sunscreen, before base. Different formulas add glow, blur pores or reduce shine.</dd></div>
+       <div><dt>Foundation</dt><dd>A base that evens out skin colour. It comes in liquid, stick, cream and powder form.</dd></div>
+       <div><dt>BB cream</dt><dd>A multitasking base, usually with light coverage and a moisturising feel.</dd></div>
+       <div><dt>Tinted moisturiser or skin tint</dt><dd>A light layer of colour that lets more of your skin show through.</dd></div>
+       <div><dt>Concealer</dt><dd>Targeted coverage for a spot, redness or a shadow under the eyes. Tap it only where needed.</dd></div>
+       <div><dt>Colour corrector</dt><dd>A tint used beneath concealer. Peach can soften the appearance of blue-purple shadows, and green can soften redness.</dd></div>
+       <div><dt>Contour</dt><dd>A shadow-coloured product that defines areas such as the hollow below the cheekbone.</dd></div>
+       <div><dt>Bronzer</dt><dd>Adds warmth where the sun might naturally hit the face.</dd></div>
+       <div><dt>Blush</dt><dd>Adds cheek colour. Liquid and cream formulas go before setting powder. Powder blush can follow it.</dd></div>
+       <div><dt>Highlighter or illuminator</dt><dd>Reflects light. Use a small amount high on the cheekbones for targeted shine. An illuminator can also add soft glow to a larger area.</dd></div>
+       <div><dt>Setting powder</dt><dd>Helps control shine and set the base. Translucent powder adds little colour. Powder foundation also adds coverage.</dd></div>
+       <div><dt>Setting mist</dt><dd>Goes over your finished makeup to help it stay in place. Use powder where you want a matte finish.</dd></div>
+       <div><dt>Coverage and finish</dt><dd>Coverage describes how much skin shows through. Finish describes the surface, from matte to satin to dewy.</dd></div>
+       <div><dt>Shade, undertone and buildable</dt><dd>Shade is how light or deep the colour is. Undertone is its hue, such as golden or pink. A buildable formula can be layered thinly for more coverage.</dd></div>
+       <div><dt>Brows, eyes and lips</dt><dd>Brow pencil fills gaps, brow gel holds hairs in place, eyeshadow shades the lids, liner defines an edge and mascara coats the lashes. Lipstick, balm and gloss add varying amounts of colour and shine.</dd></div>
+    </dl>
+    <details><summary>Brush care</summary><p>Wash the bristles with lukewarm water and a gentle brush cleanser. Keep the handle and metal collar out of the water. Rinse, reshape, then dry flat with the bristles over the edge of a clean bench.</p></details>
+  </section>
+</main>
+<footer>Face Notes · Personal makeup reference</footer>
+<script>
+const products = [
+ ['Prep','L’Oréal Bright Reveal Tinted SPF 50','Daytime sunscreen step. Let it settle before makeup.'],
+ ['Base','Revlon Age Defying 3X Foundation · 040 Medium Beige','Main liquid base for this look. Start with a thin layer.'],
+ ['Base','Rimmel BB Cream · Light','An everyday alternative with light coverage.'],
+ ['Base','Revlon Glimmer Tinted Moisturiser Stick','Use as a lightweight luminous base. Blend a few short strokes.'],
+ ['Base','Maybelline Super Stay Up to 24H Hybrid Powder-Foundation','Use as a matte base or dust lightly on the T-zone over liquid foundation. Shade unconfirmed.'],
+ ['Conceal & contour','Rimmel Multi Tasker','Use on spots or shadows if your tube is the concealer version. Exact product unconfirmed.'],
+ ['Conceal & contour','Cream contour stick','Use beneath the cheekbones if the shade looks like a natural shadow on your skin. Exact product unconfirmed.'],
+ ['Blush','Revlon Illuminance Gel Serum Blush · Enchanting Mauve','Liquid blush. Tap on above your contour before powder.'],
+ ['Blush','L’Oréal Lumi Le Liquid Blush','Luminous liquid blush. Start with a small dab per cheek. Shade unconfirmed.'],
+ ['Blush','Rimmel Maxi Blush','Powder blush. Sweep on after setting powder if using it. Shade unconfirmed.'],
+ ['Blush','Revlon Powder Blush · 027 Hot Cheeks','Warm pink powder blush with shimmer. Sweep on lightly.'],
+ ['Glow','L’Oréal Lumi Glotion · 903 Medium Glow','Tap high on the cheekbones for a warm golden sheen.'],
+ ['Glow','Revlon Illuminance Glow Filter · 002 Light','Sheer glow for cheekbones, or use underneath liquid foundation.'],
+ ['Glow','L’Oréal Lumi Le Glass Highlighter Stick','Tap onto the tops of the cheekbones before powder. Shade unconfirmed.'],
+ ['Set','L’Oréal Infallible 3-Second Setting Mist · Cherry Edition','Use last. Follow the directions on the can.'],
+];
+const search = document.getElementById('search');
+const filter = document.getElementById('filter');
+const empty = document.getElementById('empty');
+const clean = value => value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, '');
+const cards = products.map(([category, name, info]) => {
+ const card = document.createElement('article');
+ card.className = 'product';
+ for (const [tag, value] of [['small',category], ['h3',name], ['p',info]]) {
+  const child = document.createElement(tag);
+  child.textContent = value;
+  card.append(child);
+ }
+ document.getElementById('products').append(card);
+ return {card, category, text:clean([category,name,info].join(' '))};
+});
+function applyFilter() {
+ const query = clean(search.value.trim());
+ let count = 0;
+ for (const item of cards) {
+  item.card.hidden = Boolean((filter.value && item.category !== filter.value) || !item.text.includes(query));
+  if (!item.card.hidden) count++;
+ }
+ empty.hidden = count > 0;
+}
+search.addEventListener('input', applyFilter);
+filter.addEventListener('change', applyFilter);
+const theme = document.getElementById('theme');
+function setTheme(dark) {
+ document.documentElement.classList.toggle('dark', dark);
+ theme.setAttribute('aria-pressed', String(dark));
+ theme.textContent = dark ? 'Light mode' : 'Dark mode';
+}
+let savedTheme;
+try {savedTheme = localStorage.getItem('face-notes-theme');} catch {}
+setTheme(savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+theme.addEventListener('click', () => {
+ const dark = !document.documentElement.classList.contains('dark');
+ setTheme(dark);
+ try {localStorage.setItem('face-notes-theme', dark ? 'dark' : 'light');} catch {}
+});
+</script>
+</body>
+</html>
